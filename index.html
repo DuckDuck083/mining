@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Downshaft</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="game">
+    <canvas id="world"></canvas>
+
+    <header class="hud">
+      <div class="logo"><span>⛏</span><div><b>DOWNSHAFT</b><small>DEPTH <strong id="depth">0m</strong></small></div></div>
+      <div class="resources"><div><i class="coin"></i><span id="coins">0</span></div><div><i class="gem"></i><span id="gems">0</span></div></div>
+      <div class="hud-buttons"><button id="helpBtn">?</button><button id="soundBtn">♪</button><button id="pauseBtn">Ⅱ</button></div>
+    </header>
+
+    <section class="quest-pill" id="questPill"><span>◎</span><div><small>CURRENT JOB</small><b id="questText">Mine 10 stone</b><div class="tiny-bar"><i id="questBar"></i></div></div><em id="questProgress">0 / 10</em></section>
+
+    <aside class="inventory">
+      <div class="pack-head"><span>BACKPACK</span><b id="bagText">0 / 20</b></div>
+      <div class="pack-bar"><i id="bagBar"></i></div>
+      <div class="ore-list" id="oreList"></div>
+      <button id="surfaceBtn">↑ RETURN TO SURFACE</button>
+    </aside>
+
+    <div class="tool-card"><div class="pick-icon">⛏</div><div><b id="pickName">Rusty Pickaxe</b><span>Power <strong id="power">1</strong></span></div><div class="durability"><i id="swingBar"></i></div></div>
+
+    <div class="controls-hint"><span><b>WASD</b> MOVE</span><span><b>CLICK</b> MINE</span><span><b>E</b> SHOP</span></div>
+    <div id="crosshair"><span></span></div>
+    <div id="messages"></div>
+    <div class="danger hidden" id="danger">BACKPACK FULL — RETURN TO SURFACE</div>
+  </div>
+
+  <div class="overlay hidden" id="shopOverlay">
+    <div class="window shop-window">
+      <div class="window-head"><div><small>SURFACE CAMP</small><h2>Miner's Outpost</h2></div><button class="close" data-close>×</button></div>
+      <div class="shop-summary"><div><span>Coins</span><b>● <em id="shopCoins">0</em></b></div><div><span>Run earnings</span><b>+<em id="runEarnings">0</em></b></div><button id="sellBtn">SELL BACKPACK</button></div>
+      <div class="tabs"><button class="active" data-shop-tab="upgrades">UPGRADES</button><button data-shop-tab="pickaxes">PICKAXES</button><button data-shop-tab="miners">AUTO-MINERS</button><button data-shop-tab="areas">CAVES</button></div>
+      <div class="shop-content" id="shopContent"></div>
+      <footer><span>Progress saves automatically</span><button id="rebirthBtn">✦ REBIRTH <small id="rebirthInfo">Requires 1M coins</small></button></footer>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="helpOverlay"><div class="window help-window"><button class="close" data-close>×</button><h2>How to mine</h2><div class="help-grid"><div><b>1</b><p>Move through open cave tunnels with <strong>WASD</strong> or the arrow keys.</p></div><div><b>2</b><p>Aim at a nearby block and hold <strong>left click</strong> to break it.</p></div><div><b>3</b><p>Walk over dropped ore to put it in your backpack.</p></div><div><b>4</b><p>Return to the surface and sell your haul for upgrades.</p></div></div></div></div>
+  <div class="overlay hidden" id="pauseOverlay"><div class="window pause-window"><span>GAME PAUSED</span><h2>Taking a breather?</h2><button id="resumeBtn">KEEP MINING</button><button id="saveBtn">SAVE GAME</button><button id="resetBtn" class="subtle">RESET SAVE</button></div></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
